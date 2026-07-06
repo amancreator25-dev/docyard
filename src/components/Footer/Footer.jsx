@@ -1,147 +1,214 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import Logo from '../Logo'
+import React from "react";
+import { Link } from "react-router-dom";
+import Logo from "../Logo";
 
 function Footer() {
-
-
   return (
+    <footer className="bg-primary text-white border-t border-primary-dark">
+      <div className="w-full px-8 md:px-12 lg:px-20 xl:px-28 py-16">
 
+        {/* Top Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
 
- <section className="relative overflow-hidden py-10 bg-[#C08457] border border-t-2 border-t-black mt-[500px]">
-            <div className="relative z-10 mx-auto max-w-7xl px-4 ">
-                <div className="-m-6 flex flex-wrap">
-                    <div className="w-full p-6 md:w-1/2 lg:w-5/12">
-                        <div className="flex h-full flex-col justify-between">
-                            <div className="mb-4 inline-flex items-center">
-                                <Logo width="100px" className="text-[20px] !font-bold"/>
-                            </div>
-                            <div>
-                                <p className="text-sm text-gray-600">
-                                    &copy; Copyright 2023. All Rights Reserved by DevUI.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Company
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Features
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Pricing
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Affiliate Program
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Press Kit
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Support
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Account
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Help
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Contact Us
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Customer Support
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-3/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Legals
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Terms &amp; Conditions
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Privacy Policy
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Licensing
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+          {/* Brand */}
+          <div className="lg:col-span-5">
+            <Logo width="120px" />
+
+            <p className="mt-6 max-w-md leading-7 text-blue-100">
+              DocYard is a secure digital archive platform where students,
+              researchers, educators and professionals can upload, organize,
+              discover and manage documents from one place.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <span className="rounded-full bg-secondary px-3 py-1 text-sm">
+                React
+              </span>
+
+              <span className="rounded-full bg-secondary px-3 py-1 text-sm">
+                Appwrite
+              </span>
+
+              <span className="rounded-full bg-secondary px-3 py-1 text-sm">
+                Tailwind CSS
+              </span>
             </div>
-        </section>
-  )
+          </div>
+
+          {/* Navigation */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-5 text-lg font-semibold">
+              Navigation
+            </h3>
+
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Home
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/all-posts"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Documents
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/add-post"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Upload
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  About
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-5 text-lg font-semibold">
+              Support
+            </h3>
+
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Help Center
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Contact
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Terms & Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div className="lg:col-span-3">
+            <h3 className="mb-5 text-lg font-semibold">
+              Resources
+            </h3>
+
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Research Papers
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Government Documents
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Articles
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-blue-100 transition hover:text-accent"
+                >
+                  Thesis & Reports
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Divider */}
+        <div className="my-10 border-t border-blue-800"></div>
+
+        {/* Bottom */}
+        <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
+
+          <p className="text-sm text-blue-200">
+            © {new Date().getFullYear()} DocYard. All Rights Reserved.
+          </p>
+
+          <div className="flex items-center gap-6">
+            <a
+              href="#"
+              className="text-blue-200 transition hover:text-accent"
+            >
+              GitHub
+            </a>
+
+            <a
+              href="#"
+              className="text-blue-200 transition hover:text-accent"
+            >
+              LinkedIn
+            </a>
+
+            <a
+              href="#"
+              className="text-blue-200 transition hover:text-accent"
+            >
+              Portfolio
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
 }
 
-export default Footer 
+export default Footer;

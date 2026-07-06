@@ -1,61 +1,47 @@
-import React from 'react'
-import './App.css'
-import {useDispatch} from 'react-redux'
-import { useState,useEffect } from 'react'
-import authService from './appwrite/auth'
-import { Header,Footer } from './components/Index'
-import { login,logout } from './store/authSlice'
-import { Outlet } from 'react-router-dom'
-import bgImage from "./assets/BgImage.jpg"
+import React, { useEffect, useState } from "react";
+import "./App.css";
+import { useDispatch } from "react-redux";
+import authService from "./appwrite/auth";
+import { Header, Footer } from "./components/Index";
+import { login, logout } from "./store/authSlice";
+import { Outlet } from "react-router-dom";
 
 function App() {
+  const [loading, setLoading] = useState(true);
+  const dispatch = useDispatch();
 
-  const [loading,setLoading]=useState(true)
-
-  const dispatch=useDispatch()
-
-  useEffect(()=>{
-    authService.getCurrentUser()
-      .then((userData)=>{
-        if(userData){
-          dispatch(login({userData}))
-        }else{
-          dispatch(logout())
+  useEffect(() => {
+    authService
+      .getCurrentUser()
+      .then((userData) => {
+        if (userData) {
+          dispatch(login({ userData }));
+        } else {
+          dispatch(logout());
         }
       })
+      .finally(() => setLoading(false));
+  }, [dispatch]);
 
-      .finally(()=>
-        setLoading(false)
-      )
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="h-14 w-14 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      </div>
+    );
+  }
 
-  },[])
+  return (
+    <div className="min-h-screen bg-background text-text-dark flex flex-col">
+      <Header />
 
-   if(loading){
-        return(
-          <div className="flex items-center justify-center h-screen">
-            <div className="w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
-          </div>
-        )
-      }else
-        {
-          return(
-            <div className="h-[200%] bg-[#F5E6D3] flex flex-wrap content-between " >
-              <div className="w-full block">
-                <Header/>
-                  <main>
-                    <Outlet/>
-                  </main>
-                <Footer/>
-              </div>
-            </div>
-          )
-        }
+      <main className="flex-1">
+        <Outlet />
+      </main>
 
+      <Footer />
+    </div>
+  );
 }
 
-export default App
-
-
-/* Gradient using tailwindcss:=>
-<div class="bg-gradient-to-r from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% "></div>
-*/
+export default App;

@@ -33,9 +33,9 @@ export default function Post() {
     };
 
     return post ? (
-        <div className="py-8">
+        <div className="py-8 bg-background">
             <Container>
-                <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
+                <div className="w-full flex justify-center mb-4 relative border border-border rounded-xl p-2 bg-surface shadow-card">
                     <img
                         src={appwriteService.getFilePreview(post.featuredImage)}
                         alt={post.title}
@@ -45,22 +45,34 @@ export default function Post() {
                     {isAuthor && (
                         <div className="absolute right-6 top-6">
                             <Link to={`/edit-post/${post.$id}`}>
-                                <Button bgColor="bg-green-500" className="mr-3">
+                                <Button
+                                    bgColor="bg-secondary hover:bg-primary"
+                                    className="mr-3 transition-all duration-300"
+                                >
                                     Edit
                                 </Button>
                             </Link>
-                            <Button bgColor="bg-red-500" onClick={deletePost}>
+
+                            <Button
+                                bgColor="bg-error hover:opacity-90"
+                                className="transition-all duration-300"
+                                onClick={deletePost}
+                            >
                                 Delete
                             </Button>
                         </div>
                     )}
                 </div>
+
                 <div className="w-full mb-6">
-                    <h1 className="text-2xl font-bold">{post.title}</h1>
+                    <h1 className="text-2xl font-bold text-text-dark">
+                        {post.title}
+                    </h1>
                 </div>
-                <div className="browser-css">
+
+                <div className="browser-css text-text">
                     {parse(post.content)}
-                    </div>
+                </div>
             </Container>
         </div>
     ) : null;

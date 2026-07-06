@@ -1,15 +1,20 @@
-import React from 'react';
-import LogoImg from '../assets/logO.png' // adjust path as needed
+import React from "react";
+import LogoImg from "../assets/logO.png";
 
 export default function Logo() {
   return (
-    <div className="flex items-center space-x-2">
-  <img 
-    src={LogoImg} 
-    alt="Logo" 
-    className="h-10 w-10 object-scale-down rounded-full object-cover" 
-  />
-  <span className="text-xl font-bold text-gray-800">DocYard</span>
-</div>
+    <div className="flex items-center gap-3">
+      <div className="h-12 w-12 rounded-full bg-white border-secondary shadow-md overflow-hidden flex items-center justify-center">
+        <img
+          src={LogoImg}
+          alt="DocYard Logo"
+          className="h-10 w-10 object-contain"
+        />
+      </div>
+
+      <span className="text-2xl font-bold text-black">
+        DocYard
+      </span>
+    </div>
   );
 }
