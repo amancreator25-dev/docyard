@@ -8,6 +8,7 @@ function Header() {
 
   const navigate = useNavigate()
 
+  
   const naItems = [
     {
       name: 'Home',
